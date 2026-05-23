@@ -1,5 +1,6 @@
 package com.erp.microfinance.service;
 
+import com.erp.microfinance.exception.ResourceNotFoundException;
 import com.erp.microfinance.model.Client;
 import com.erp.microfinance.repository.ClientRepository;
 import org.springframework.stereotype.Service;
@@ -25,5 +26,10 @@ public class ClientService {
 
     public void deleteClient(Long id) {
         clientRepository.deleteById(id);
+    }
+
+    public Client getClientById(Long id) {
+        return clientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Client not found with id: " + id));
     }
 }
