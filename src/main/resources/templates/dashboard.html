@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<section th:fragment="content" class="page-stack">
+    <section class="metric-grid">
+        <article class="metric-card metric-card-strong">
+            <span class="metric-icon"><i data-lucide="badge-dollar-sign"></i></span>
+            <p>Активные кредиты</p>
+            <strong th:text="${metrics.activeLoans}">0</strong>
+        </article>
+
+        <article class="metric-card">
+            <span class="metric-icon"><i data-lucide="calendar-days"></i></span>
+            <p>Заявки за неделю</p>
+            <strong th:text="${metrics.weeklyApplications}">0</strong>
+        </article>
+
+        <article class="metric-card">
+            <span class="metric-icon metric-icon-green"><i data-lucide="circle-check-big"></i></span>
+            <p>Одобрено</p>
+            <strong th:text="${metrics.approvedPercent + '%'}">0%</strong>
+        </article>
+
+        <article class="metric-card">
+            <span class="metric-icon metric-icon-red"><i data-lucide="circle-x"></i></span>
+            <p>Не одобрено</p>
+            <strong th:text="${metrics.rejectedPercent + '%'}">0%</strong>
+        </article>
+    </section>
+
+    <section class="content-grid">
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Решения</p>
+                    <h2>Баланс одобрения</h2>
+                </div>
+                <span class="soft-count" th:text="${metrics.totalApplications + ' заявок'}">0 заявок</span>
+            </div>
+
+            <div class="approval-track" aria-label="Процент одобренных и не одобренных заявок">
+                <span class="approval-approved"
+                      th:style="'width:' + ${metrics.approvedPercent} + '%'"></span>
+                <span class="approval-rejected"
+                      th:style="'width:' + ${metrics.rejectedPercent} + '%'"></span>
+            </div>
+
+            <div class="legend-row">
+                <span><b class="legend-dot legend-approved"></b>Одобрено: <strong th:text="${metrics.approvedApplications}">0</strong></span>
+                <span><b class="legend-dot legend-rejected"></b>Не одобрено: <strong th:text="${metrics.rejectedApplications}">0</strong></span>
+            </div>
+        </article>
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Последние записи</p>
+                    <h2>Новые заявки</h2>
+                </div>
+                <a class="text-link" th:href="@{/clients}">Открыть</a>
+            </div>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Клиент</th>
+                        <th>Сумма</th>
+                        <th>Статус</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item : ${recentApplications}">
+                        <td>
+                            <strong th:text="${item.fullName}">Client</strong>
+                            <small th:text="${item.country}">Country</small>
+                        </td>
+                        <td th:text="${item.amount + ' MDL'}">0 MDL</td>
+                        <td>
+                            <span class="status"
+                                  th:classappend="${item.status.name() == 'APPROVED'} ? ' status-approved' : ' status-rejected'"
+                                  th:text="${item.status.displayName}">Статус</span>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentApplications)}">
+                        <td colspan="3" class="empty-state">Заявок пока нет</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+</section>
+</html>

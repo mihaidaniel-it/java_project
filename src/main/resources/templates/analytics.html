@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+
+<section th:fragment="content"
+         class="page-stack"
+         th:with="malePercent=${metrics.totalApplications == 0 ? 0 : metrics.maleApplications * 100.0 / metrics.totalApplications},
+                  femalePercent=${metrics.totalApplications == 0 ? 0 : metrics.femaleApplications * 100.0 / metrics.totalApplications}">
+    <section class="metric-grid analytics-grid">
+        <article class="metric-card metric-card-strong">
+            <span class="metric-icon"><i data-lucide="wallet-cards"></i></span>
+            <p>Средняя сумма кредита</p>
+            <strong th:text="${metrics.averageLoanAmount + ' MDL'}">0 MDL</strong>
+        </article>
+
+        <article class="metric-card">
+            <span class="metric-icon metric-icon-blue"><i data-lucide="user-round"></i></span>
+            <p>Средний возраст клиента</p>
+            <strong th:text="${metrics.averageClientAge + ' лет'}">0 лет</strong>
+        </article>
+
+        <article class="metric-card">
+            <span class="metric-icon metric-icon-green"><i data-lucide="users"></i></span>
+            <p>Чаще берет кредит</p>
+            <strong th:text="${metrics.leadingGender}">Нет данных</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">Сегментация</p>
+                <h2>Распределение по полу</h2>
+            </div>
+            <span class="soft-count" th:text="${metrics.totalApplications + ' заявок'}">0 заявок</span>
+        </div>
+
+        <div class="bar-list">
+            <div class="bar-row">
+                <div>
+                    <strong>Мужчины</strong>
+                    <span th:text="${metrics.maleApplications + ' заявок'}">0 заявок</span>
+                </div>
+                <div class="bar-track">
+                    <span class="bar-fill bar-fill-blue" th:style="'width:' + ${malePercent} + '%'"></span>
+                </div>
+            </div>
+
+            <div class="bar-row">
+                <div>
+                    <strong>Женщины</strong>
+                    <span th:text="${metrics.femaleApplications + ' заявок'}">0 заявок</span>
+                </div>
+                <div class="bar-track">
+                    <span class="bar-fill bar-fill-green" th:style="'width:' + ${femalePercent} + '%'"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+</section>
+</html>
